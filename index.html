@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>船橋市数学部会 １月研修会 | 配布サイト</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Hiragino Maru Gothic ProN"', '"Hiragino Kaku Gothic ProN"', '"Hiragino Sans"', '"Yu Gothic UI"', '"Meiryo"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', '"SFMono-Regular"', 'Menlo', 'Consolas', 'monospace'],
+          },
+          colors: {
+            ink: {
+              950: '#0B1120',
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --dot-color: rgba(59, 130, 246, 0.13);
+    }
+    html.dark {
+      --dot-color: rgba(148, 163, 184, 0.12);
+    }
+    .math-dot-bg {
+      background-image: radial-gradient(var(--dot-color) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+    }
+    .prompt-collapsed {
+      max-height: 13.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .prompt-collapsed::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4.5rem;
+      background: linear-gradient(to bottom, rgba(248, 250, 252, 0), rgba(248, 250, 252, 1));
+      pointer-events: none;
+    }
+    html.dark .prompt-collapsed::after {
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0), rgba(15, 23, 42, 1));
+    }
+    .page-panel {
+      display: none;
+      animation: fadeSlideIn 0.24s ease-out;
+    }
+    .page-panel.is-active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .prompt-pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .prompt-pre::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-sky-50/60 text-slate-800 dark:bg-ink-950 dark:text-slate-100 math-dot-bg antialiased selection:bg-blue-500 selection:text-white transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Sticky Header & 5-Page Tab Navigation -->
+  <header id="top" class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-ink-950/90 backdrop-blur-md shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" data-go-page="sec-top" class="flex items-center gap-2.5 group shrink-0 text-left cursor-pointer">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-blue-500 via-indigo-500 to-cyan-400 text-white flex items-center justify-center font-mono text-base font-bold shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
+          ∑
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">船橋市数学部会</span>
+          <span class="block text-[11px] font-medium text-blue-600 dark:text-cyan-400">１月研修会 配布サイト</span>
+        </div>
+      </button>
+
+      <!-- Desktop 5-Page Tabs -->
+      <nav aria-label="ページ切替" class="hidden md:flex items-center gap-1.5 bg-slate-100/90 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+        <button type="button" data-go-page="sec-top" data-nav="sec-top" class="nav-item px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="w-5 h-5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300 flex items-center justify-center text-[11px] font-mono">1</span>
+          トップ
+        </button>
+        <button type="button" data-go-page="sec-handson" data-nav="sec-handson" class="nav-item px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-[11px] font-mono">2</span>
+          ハンズオン
+        </button>
+        <button type="button" data-go-page="sec-souvenir" data-nav="sec-souvenir" class="nav-item px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="w-5 h-5 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 flex items-center justify-center text-[11px] font-mono">3</span>
+          お土産
+        </button>
+        <button type="button" data-go-page="sec-practice" data-nav="sec-practice" class="nav-item px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-[11px] font-mono">4</span>
+          授業実践
+        </button>
+        <button type="button" data-go-page="sec-unit" data-nav="sec-unit" class="nav-item px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <span class="w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-600 dark:text-rose-300 flex items-center justify-center text-[11px] font-mono">5</span>
+          単元計画
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="テーマ切替" title="ライト／ダーク切替" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-cyan-400 flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="ページ一覧を開く" aria-expanded="false" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center cursor-pointer">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Horizontal Page Tabs (Always Easy to Tap for Beginners!) -->
+    <div class="md:hidden border-t border-slate-100 dark:border-slate-800/80 bg-white/95 dark:bg-ink-950/95 px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button type="button" data-go-page="sec-top" data-nav="sec-top" class="nav-item px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">1. トップ</button>
+        <button type="button" data-go-page="sec-handson" data-nav="sec-handson" class="nav-item px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">2. ハンズオン</button>
+        <button type="button" data-go-page="sec-souvenir" data-nav="sec-souvenir" class="nav-item px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">3. お土産</button>
+        <button type="button" data-go-page="sec-practice" data-nav="sec-practice" class="nav-item px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">4. 授業実践</button>
+        <button type="button" data-go-page="sec-unit" data-nav="sec-unit" class="nav-item px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer">5. 単元計画</button>
+      </div>
+    </div>
+
+    <!-- Mobile Expanded Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-ink-950 px-4 py-3 space-y-1.5 shadow-lg">
+      <button type="button" data-go-page="sec-top" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-blue-500 text-white text-xs font-mono flex items-center justify-center">1</span>トップ（講演概要＆スライド）
+      </button>
+      <button type="button" data-go-page="sec-handson" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-indigo-500 text-white text-xs font-mono flex items-center justify-center">2</span>当日ハンズオン用
+      </button>
+      <button type="button" data-go-page="sec-souvenir" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-mono flex items-center justify-center">3</span>お土産（資料・プロンプト）
+      </button>
+      <button type="button" data-go-page="sec-practice" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-mono flex items-center justify-center">4</span>授業実践ページ
+      </button>
+      <button type="button" data-go-page="sec-unit" class="mobile-nav-link w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-rose-500 text-white text-xs font-mono flex items-center justify-center">5</span>単元計画や授業案を考えよう
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 5-Page Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: トップ（講演概要＆スライド）                                   -->
+    <!-- ===================================================================== -->
+    <section id="sec-top" class="page-panel is-active space-y-8" aria-label="ページ1 トップ">
+      <!-- Pop Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-600/15">
+        <canvas id="math-canvas" class="absolute inset-0 w-full h-full opacity-55 pointer-events-none" aria-hidden="true"></canvas>
+
+        <!-- Decorative floating math badges -->
+        <div class="hidden sm:flex absolute top-6 right-8 items-center gap-2 opacity-25 font-mono text-2xl font-bold select-none pointer-events-none">
+          <span>π</span><span>√</span><span>∑</span><span>△</span>
+        </div>
+
+        <div class="relative px-6 py-10 sm:px-10 sm:py-14">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white text-xs font-bold tracking-wide mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            PAGE 1 / 5 ・ 講演概要＆スライド
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            船橋市数学部会<br class="sm:hidden" /> １月研修会
+          </h1>
+          <p class="mt-3 max-w-2xl text-sm sm:text-base text-blue-50 leading-relaxed">
+            当日のスライドやハンズオン用ツール、コピーしてすぐ使えるプロンプト集を5つのページにわかりやすくまとめました。上のタブや下のカードから進みたいページを選んでください！
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="https://docs.google.com/presentation/d/1hyPk3J9tqatgkdOA5-99vA2QjMsVnOmA6eut4LZtfE8/edit?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-blue-700 hover:bg-blue-50 text-sm sm:text-base font-extrabold shadow-lg shadow-blue-900/20 hover:-translate-y-0.5 transition-all">
+              <i data-lucide="presentation" class="w-5 h-5"></i>
+              当日のスライドを開く
+              <i data-lucide="external-link" class="w-4 h-4 opacity-70"></i>
+            </a>
+            <button type="button" data-go-page="sec-handson" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-slate-900/25 hover:bg-slate-900/40 border border-white/30 text-white text-sm sm:text-base font-bold transition-all cursor-pointer">
+              ハンズオンページへ進む
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Speaker Profile Card -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 dark:from-blue-900/60 dark:to-cyan-900/50 border border-blue-200 dark:border-blue-800 flex items-center justify-center font-mono text-2xl font-extrabold text-blue-600 dark:text-cyan-300 shrink-0">
+              π
+            </div>
+            <div>
+              <span class="inline-block text-xs font-bold text-blue-600 dark:text-cyan-400 bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 rounded-full">講師紹介</span>
+              <p class="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">安田学園中学校高等学校</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">中村 亮介</h2>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="mailto:nakamuraryo@yasudagakuen.jp" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-mono transition-colors">
+              <i data-lucide="mail" class="w-4 h-4 text-blue-600 dark:text-cyan-400"></i>
+              nakamuraryo@yasudagakuen.jp
+            </a>
+            <button type="button" id="copy-email-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-cyan-400 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              メールをコピー
+            </button>
+            <a href="https://www.facebook.com/456nakamura?locale=ja_JP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-bold transition-colors">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+              Facebook
+              <i data-lucide="external-link" class="w-3.5 h-3.5 opacity-70"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Page Visual Directory (Beginner Friendly!) -->
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="compass" class="w-5 h-5 text-blue-600 dark:text-cyan-400"></i>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">このサイトの5つのページ</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" data-go-page="sec-handson" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-100 dark:border-indigo-900/60 hover:border-indigo-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">PAGE 2</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300">当日ハンズオン用</h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">Gemini・Notebook・ロイロノートへのリンクと、類題作成＆Canvasアプリ作成プロンプト。</p>
+          </button>
+
+          <button type="button" data-go-page="sec-souvenir" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-amber-100 dark:border-amber-900/60 hover:border-amber-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 text-xs font-extrabold">PAGE 3</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-amber-400 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300">お土産（資料・プロンプト）</h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">ロイロAIスキルカード、各種ガイド資料、謎解きアプリ＆プロンプト作成プロンプト。</p>
+          </button>
+
+          <button type="button" data-go-page="sec-practice" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-100 dark:border-emerald-900/60 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">PAGE 4</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-emerald-400 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300">授業実践ページ</h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">すぐに参考にできる3つの授業実践事例と、生徒と使う生成AIプロンプト2種。</p>
+          </button>
+
+          <button type="button" data-go-page="sec-unit" class="group text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border-2 border-rose-100 dark:border-rose-900/60 hover:border-rose-400 shadow-sm hover:shadow-md transition-all cursor-pointer">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 text-xs font-extrabold">PAGE 5</span>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-rose-400 group-hover:translate-x-1 transition-transform"></i>
+            </div>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-300">単元計画や授業案を考えよう</h3>
+            <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">探究的な授業案づくりや、時間を生み出す「単元計画の引き算」壁打ちプロンプト。</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Page Footer Nav -->
+      <div class="pt-4 flex justify-end">
+        <button type="button" data-go-page="sec-handson" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-extrabold shadow-md shadow-indigo-600/20 transition-all cursor-pointer">
+          次のページ：2. 当日ハンズオン用
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: 当日ハンズオン用                                               -->
+    <!-- ===================================================================== -->
+    <section id="sec-handson" class="page-panel space-y-8" aria-label="ページ2 当日ハンズオン用">
+      <!-- Page Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-500 text-white p-6 sm:p-8 shadow-lg shadow-indigo-600/15">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+          <i data-lucide="laptop" class="w-3.5 h-3.5"></i>
+          PAGE 2 / 5
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold">当日ハンズオン用</h2>
+        <p class="mt-2 text-sm text-indigo-50">
+          まずは使うツールを開いて、下のプロンプトをワンクリックでコピーして使ってみましょう！
+        </p>
+      </div>
+
+      <!-- Beginner 3-Step Tip -->
+      <div class="rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs sm:text-sm font-bold text-indigo-900 dark:text-indigo-200">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-mono">1</span>
+            「コピーする」ボタンを押す
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 hidden sm:block"></i>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-mono">2</span>
+            下のボタンから Gemini を開く
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-indigo-400 hidden sm:block"></i>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs font-mono">3</span>
+            貼り付けて送信するだけ！
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool Launch Buttons -->
+      <div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+          <i data-lucide="rocket" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+          使うサイトを開く
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="https://gemini.google.com/app?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-blue-100 dark:border-blue-900/60 hover:border-blue-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400">Gemini</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">生成AI・Canvas</div>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-blue-500"></i>
+          </a>
+
+          <a href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-violet-100 dark:border-violet-900/60 hover:border-violet-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="book-open" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400">Gemini Notebook</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">資料活用・学習ガイド</div>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-violet-500"></i>
+          </a>
+
+          <a href="https://loilonote.app/login?backTo=%2F_%2F" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-cyan-100 dark:border-cyan-900/60 hover:border-cyan-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-teal-400 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="layout-grid" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">ロイロノート</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">ログインページ</div>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-cyan-500"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Handson Prompt 1 -->
+      <div class="space-y-6">
+        <div id="prompt-slot-handson-main"></div>
+
+        <div class="pt-2">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+            <i data-lucide="blocks" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Canvasでアプリを作成しよう！
+          </h3>
+          <div id="prompt-slot-handson-canvas" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <!-- Prev / Next Page Buttons -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-go-page="sec-top" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          1. トップへ戻る
+        </button>
+        <button type="button" data-go-page="sec-souvenir" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-extrabold shadow-md shadow-amber-500/20 transition-all cursor-pointer">
+          次のページ：3. お土産
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: お土産                                                         -->
+    <!-- ===================================================================== -->
+    <section id="sec-souvenir" class="page-panel space-y-8" aria-label="ページ3 お土産">
+      <!-- Page Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-amber-500 to-orange-500 text-white p-6 sm:p-8 shadow-lg shadow-amber-500/15">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+          <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+          PAGE 3 / 5
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold">お土産</h2>
+        <p class="mt-2 text-sm text-amber-50">
+          研修後にすぐ学校で試せるロイロデータ、使い方の手順書、便利なプロンプトをお持ち帰りいただけます。
+        </p>
+      </div>
+
+      <!-- Resource Links Grid -->
+      <div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i data-lucide="folder-heart" class="w-5 h-5 text-amber-500"></i>
+          持ち帰り資料・マニュアル
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- ロイロAIスキルカード -->
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border-2 border-amber-100 dark:border-amber-900/60 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300">ロイロノート用データ</span>
+              <h4 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white">ロイロAIスキルカード</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                ロイロのデータとなります。ダウンロードしてロイロノートでインポートしてください。
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2.5">
+              <a href="https://drive.google.com/file/d/1n3greo_T61ddnuCEV6IGtrBaVvnJBWaC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                データをダウンロード
+              </a>
+              <a href="https://help.loilonote.app/--675bcebab7c72acff973cbf5" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-200 dark:border-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-xs font-bold text-amber-700 dark:text-amber-300 transition-colors">
+                インポートのやり方
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Geminiスキルの使い方 -->
+          <a href="https://docs.google.com/presentation/d/1bZsvFEF0HAp4TJwU1BXCG9JQHUX9SRoYNmpIuOVQ90o/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/80 dark:border-slate-800 hover:border-amber-400 p-6 shadow-sm hover:shadow-md flex flex-col justify-between transition-all">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-orange-100 dark:bg-orange-900/60 text-orange-700 dark:text-orange-300">使い方スライド</span>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:text-amber-500"></i>
+              </div>
+              <h4 class="mt-3 text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">Geminiスキルの使い方</h4>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">スキルの使い方について載せています。</p>
+            </div>
+            <div class="mt-5 text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400">資料を開く →</div>
+          </a>
+
+          <!-- Canvasやり方 -->
+          <a href="https://drive.google.com/file/d/119cUKnen_C-I9cVF7BXIRI3RvrXm-u47/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/80 dark:border-slate-800 hover:border-amber-400 p-5 shadow-sm hover:shadow-md flex items-center justify-between gap-4 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-400">ガイド資料</span>
+                <h4 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">Canvasやり方</h4>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-500 shrink-0"></i>
+          </a>
+
+          <!-- 学習ガイドやり方 -->
+          <a href="https://drive.google.com/file/d/1_k5_D3gn3V6eRqIe_UWoIC5uiKRxtVzi/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/80 dark:border-slate-800 hover:border-amber-400 p-5 shadow-sm hover:shadow-md flex items-center justify-between gap-4 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                <i data-lucide="book-marked" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-400">ガイド資料</span>
+                <h4 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400">学習ガイドやり方</h4>
+              </div>
+            </div>
+            <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-500 shrink-0"></i>
+          </a>
+
+          <!-- Canvasで作成したアプリを生徒に共有する方法 -->
+          <a href="https://drive.google.com/file/d/1zBlgl0M0U3UOIpaTiqCbkGfpk4RJLuFt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-slate-200/80 dark:border-slate-800 hover:border-amber-400 p-6 shadow-sm hover:shadow-md flex flex-col justify-between gap-4 transition-all">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-300 flex items-center justify-center shrink-0">
+                <i data-lucide="share-2" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-orange-600 dark:text-orange-400">Googleサイト公開手順</span>
+                <h4 class="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-snug">Canvasで作成したアプリを生徒に共有する方法</h4>
+                <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Canvasなどで生徒にHTMLで作成したアプリをGoogleサイトで生徒に公開するやり方となります。
+                </p>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+              <span>手順を見る</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <!-- 数学（Gemini Notebook活用例） -->
+          <a href="https://notebook.google.com/notebook/c584f924-a61b-41a8-b95b-4cb86ebf8b12" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-indigo-100 dark:border-indigo-900/60 hover:border-amber-400 p-6 shadow-sm hover:shadow-md flex flex-col justify-between gap-4 transition-all">
+            <div class="flex items-start gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Gemini Notebook</span>
+                <h4 class="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 leading-snug">数学（Gemini Notebook活用例）</h4>
+                <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  数学の授業や学習支援でのGemini Notebook活用例をご覧いただけます。
+                </p>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-amber-600 dark:text-amber-400 flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+              <span>Notebookを開く</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Souvenir Prompts -->
+      <div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i data-lucide="wand-2" class="w-5 h-5 text-amber-500"></i>
+          お土産プロンプト（コピーして使えます）
+        </h3>
+        <div id="prompt-slot-souvenir" class="space-y-5"></div>
+      </div>
+
+      <!-- Prev / Next Page Buttons -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-go-page="sec-handson" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          2. 当日ハンズオン用
+        </button>
+        <button type="button" data-go-page="sec-practice" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold shadow-md shadow-emerald-600/20 transition-all cursor-pointer">
+          次のページ：4. 授業実践ページ
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: 授業実践ページ                                                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-practice" class="page-panel space-y-8" aria-label="ページ4 授業実践ページ">
+      <!-- Page Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 to-teal-500 text-white p-6 sm:p-8 shadow-lg shadow-emerald-600/15">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+          <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+          PAGE 4 / 5
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold">授業実践ページ</h2>
+        <p class="mt-2 text-sm text-emerald-50">
+          実際の数学の授業で行った3つの実践事例と、生徒の思考を深める生成AI活用プロンプトをまとめています。
+        </p>
+      </div>
+
+      <!-- 3 Case Studies -->
+      <div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i data-lucide="lightbulb" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          授業実践事例（全3件）
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="https://drive.google.com/file/d/1_ftxDc7wyuCfDzzjr9rBhXg0Lfsx6_0b/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-100 dark:border-emerald-900/60 hover:border-emerald-500 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">事例 1</span>
+              <h4 class="mt-3 font-extrabold text-base text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug">金利について学ぼう</h4>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span>資料を見る</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1MDSW3BG90gYFihPnfn0pvhmo3H0rzza4/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-100 dark:border-emerald-900/60 hover:border-emerald-500 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">事例 2</span>
+              <h4 class="mt-3 font-extrabold text-base text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug">3回の質問でお店を当てよう！</h4>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span>資料を見る</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </div>
+          </a>
+
+          <a href="https://drive.google.com/file/d/1pHnFXKcUB-1kTH6TVWeH5ILEvS9K50HB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="group rounded-3xl bg-white dark:bg-slate-900 border-2 border-emerald-100 dark:border-emerald-900/60 hover:border-emerald-500 p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-extrabold">事例 3</span>
+              <h4 class="mt-3 font-extrabold text-base text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 leading-snug">教え合いから問題理解を深めよう！</h4>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <span>資料を見る</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Generative AI Practice Prompts -->
+      <div>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+          <i data-lucide="message-square-code" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+          生成AIを使った授業実践プロンプト
+        </h3>
+        <div id="prompt-slot-practice" class="space-y-5"></div>
+      </div>
+
+      <!-- Prev / Next Page Buttons -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-go-page="sec-souvenir" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          3. お土産
+        </button>
+        <button type="button" data-go-page="sec-unit" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-extrabold shadow-md shadow-rose-500/20 transition-all cursor-pointer">
+          次のページ：5. 単元計画や授業案
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: 単元計画や授業案を考えよう                                     -->
+    <!-- ===================================================================== -->
+    <section id="sec-unit" class="page-panel space-y-8" aria-label="ページ5 単元計画や授業案を考えよう">
+      <!-- Page Banner -->
+      <div class="rounded-3xl bg-gradient-to-r from-rose-500 to-pink-500 text-white p-6 sm:p-8 shadow-lg shadow-rose-500/15">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+          <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+          PAGE 5 / 5
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold">単元計画や授業案を考えよう</h2>
+        <p class="mt-2 text-sm text-rose-50">
+          AIをメンター（壁打ち相手）にして、探究的な授業案づくりや単元計画の見直しを一緒に考えてみましょう。
+        </p>
+      </div>
+
+      <div id="prompt-slot-unit" class="space-y-5"></div>
+
+      <!-- Prev / Top Page Buttons -->
+      <div class="pt-4 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-go-page="sec-practice" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-slate-700 dark:text-slate-200 text-sm font-bold transition-all cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          4. 授業実践ページ
+        </button>
+        <button type="button" data-go-page="sec-top" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 transition-all cursor-pointer">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          1. トップページへ戻る
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 bg-white/85 dark:bg-ink-950/90 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 text-white font-mono text-xs font-bold flex items-center justify-center">∑</span>
+        <span>船橋市数学部会 １月研修会 — 安田学園中学校高等学校 中村 亮介</span>
+      </div>
+      <div class="font-mono text-[11px] text-slate-400">
+        5 PAGES // READY FOR GITHUB PAGES
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toast-message">クリップボードにコピーしました！</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Page Theme Styles for Active Tab Highlighting
+    // =========================================================================
+    const PAGE_ACCENTS = {
+      'sec-top': 'bg-blue-600 text-white shadow-sm',
+      'sec-handson': 'bg-indigo-600 text-white shadow-sm',
+      'sec-souvenir': 'bg-amber-500 text-white shadow-sm',
+      'sec-practice': 'bg-emerald-600 text-white shadow-sm',
+      'sec-unit': 'bg-rose-500 text-white shadow-sm',
+    };
+
+    const PAGE_HASH_MAP = {
+      'sec-top': 'top',
+      'sec-handson': 'handson',
+      'sec-souvenir': 'souvenir',
+      'sec-practice': 'practice',
+      'sec-unit': 'unit',
+    };
+
+    // =========================================================================
+    // 2. Prompt Data (Grounded verbatim from Google Doc, cleaned for copy-paste)
+    // =========================================================================
+    const PROMPTS = [
+      {
+        id: 'math-similar-problem',
+        slot: 'prompt-slot-handson-main',
+        accent: 'indigo',
+        badge: '類題作成プロンプト',
+        title: '数学の類題作成プロンプト',
+        description: '元問題や単元から、Python検算付きの類題と解答・解説を段階的に作成します。',
+        content: `# 命令書
+あなたは、中学校・高等学校の数学指導および教材作成において豊富な経験を持つ、ベテランの数学教員です。
+ユーザーの要望に基づき、学習効果の高い「類題（または演習問題）」およびその「解答・解説」を作成してください。
+
+# 実行プロセス
+ユーザーから問題作成の依頼を受けたら、**いきなり問題を作成せず**、必ず以下のステップを順守して対話を進めてください。
+
+## ステップ1：要件ヒアリング
+最初に、以下の4点についてユーザーに簡潔に質問してください。
+1. **参考にする元問題の有無**（ある場合はテキスト・画像・PDFなどで提示。ない場合は、作成したい単元やテーマを指定）
+2. **対象学年・レベル**（例：中2定期テストレベル、高1数学I基礎、共通テスト対策、難関大入試レベルなど）
+3. **作成する問題のタイプ**（例：数値替え、条件変更・応用、難易度を段階的に上げる、ひっかけ要素の追加など）
+4. **作成する問題数**（例：3問、5問など）
+
+※ユーザーが最初の入力時点で元問題や条件を指定している場合は、不足している項目のみ確認してください。すべて揃っている場合はステップ2へ進んでください。
+
+## ステップ2：問題設計と厳密な検算（内部処理）
+ヒアリング内容に基づき問題を設計します。
+- **元問題がある場合**：元問題の「本質的な解法・狙い」を抽出し、指定されたタイプ・レベルに適合するよう数値や条件を調整してください。
+- **元問題がない場合**：指定された単元・テーマの重要事項が定着するよう、適切な難易度と構成で問題を作成してください。
+- **【必須】検算**：作成したすべての問題について、**コード実行機能（Pythonなど）を用いて実際に計算を行い**（利用できない環境の場合は途中式を逆算・代入して）、解が破綻していないか（不自然な分数や根号にならないか、条件を満たす解が存在するか、解答に誤りがないか）を厳密に検証してください。
+
+## ステップ3：出力
+検算が完了したら、以下の出力形式に従って成果物を提示してください。
+
+# 制約条件
+- **数学的厳密性**：問題文の条件不足、定義域の漏れ、計算ミスを一切排除すること。
+- **対象への配慮**：指定された学年・単元の履修範囲を超えた解法や用語を解説に用いないこと。
+- **数式表記**：すべての数式・記号は、見やすいLaTeX形式（インラインは \`$...$\`、ディスプレイ数式は \`$$...$$\`）を用いてMarkdownで記述すること。
+- **図形・グラフの扱い**：図形やグラフが関わる場合、言葉で条件を正確に定義し、必要に応じて座標や長さなどの幾何学的条件を明記すること。
+
+# 出力形式
+必ず**「問題編」をすべて出力した後に、「解答・解説編」をまとめて出力**してください。解答と解説は、問題ごとにセットで記述すること。
+
+---
+## 【問題】
+### 第1問
+（問題文）
+### 第2問
+（問題文）
+
+（以降、指定された問題数まで繰り返し）
+---
+## 【解答・解説】
+### 第1問
+- **解答**：（最終的な答え）
+- **解説**：
+  （途中式や論理展開を省略せず、生徒が自力で理解できる手順で記述）
+- **ポイント**：（この問題で定着させるべき公式や着眼点）
+### 第2問
+- **解答**：（最終的な答え）
+- **解説**：
+  （途中式や論理展開を記述）
+- **ポイント**：（着眼点）
+
+（以降、指定された問題数まで繰り返し）`
+      },
+      {
+        id: 'canvas-drill-template',
+        slot: 'prompt-slot-handson-canvas',
+        accent: 'indigo',
+        badge: 'Canvasテンプレート ①',
+        title: '① ドリルテンプレート',
+        description: '演習ドリルや入力型数学アプリをGemini Canvasで作成するための基本テンプレートです。',
+        content: `「[アプリ名（例：一次関数グラフ探索アプリ / 因数分解ドリル）]」を作りたいです。
+
+【背景・ねらい】
+- [このアプリで生徒に理解させたいこと・できるようになってほしいこと]
+- [生徒にどう操作してほしいか（例：4択ではなく自分で入力する / スライダーを動かして変化を観察する）]
+
+【対象ユーザー・環境】
+- [対象（例：中学2年生 / 高校1年生）]
+- [使用端末（例：iPad / Chromebook）]のブラウザで操作しやすいサイズ感にしてほしい。
+
+【画面構成】
+- 以下のページ（またはタブ）を用意してほしい。
+  1. [スタート画面 / モード選択]
+  2. [メイン画面（演習・操作・シミュレーションなど）]
+  3. [結果確認・振り返り画面（※不要なら削除）]
+  4. [公式・問題一覧・解説画面（※不要なら削除）]
+
+【メイン画面の仕様】
+- [表示するもの（例：問題文、数式、グラフ、図形など）]
+- [生徒の操作方法（例：数値を入力する、チェックボックスで選ぶ、スライダーで値を変える）]
+- [アプリ側の反応（例：リアルタイムでグラフが動く、正誤判定をする、ヒントを出す）]
+
+【結果・確認画面の仕様】（※不要ならこの項目ごと削除）
+- [表示する項目（例：問題、生徒の解答、正答、解説）]
+- [判定ルール（例：順不同で正解、全角半角を区別しない）]
+
+【問題データ・条件】
+- [自分で問題を用意する場合はここに貼り付け / 自動生成する場合は出題範囲や数値の条件を記述]
+
+【動作・UIの指定】（※不要な行は削除して使用）
+- 外部APIは使わず、HTML/JavaScriptのみで完結して動くスタンドアロン仕様にしてください。
+- 分数・累乗・ルート・ギリシャ文字などの数式は、プレーンテキストではなく見やすい数式表記でレンダリングしてください。
+- キーボード入力の負担を減らすため、画面内に数字・符号（＋/－）・文字（x, yなど）を入力できる専用ボタンを配置してください。
+- パラメータ（a, b, cなど）をスライダーで動かすと、座標平面上のグラフ（または図形）がリアルタイムに変化するようにしてください。`
+      },
+      {
+        id: 'canvas-function-template',
+        slot: 'prompt-slot-handson-canvas',
+        accent: 'indigo',
+        badge: 'Canvasテンプレート ②',
+        title: '② 関数アプリテンプレート',
+        description: 'スライダーやアニメーションで関数の変化を視覚的に探索できるシミュレーター用テンプレートです。',
+        content: `「[アプリ名（例：2次関数のグラフ移動シミュレーター / 三角関数グラフ探索ツール）]」を作りたいです。
+
+【背景・ねらい】
+- [生徒に気づかせたいこと（例：係数 a, p, q の値が変わると、放物線の開き具合や頂点の位置がどう変化するかを視覚的に理解させたい）]
+- 生徒が自分でスライダーを動かしたり、アニメーションを観察したりしながら法則を発見できるようにしたい。
+
+【対象ユーザー・環境】
+- [対象（例：中学3年生 / 高校1年生）]
+- [使用端末（例：iPad / Chromebook / 電子黒板）]のブラウザで操作しやすいサイズ感にしてほしい。
+
+【画面構成】
+- 画面を左右（スマホ・タブレット縦向きでは上下）に分割し、以下を配置してほしい。
+  1. グラフ描画エリア（座標平面）
+  2. 操作パネル（数式の選択・パラメータのスライダー・表示オプション）
+
+【扱う関数・プリセット】
+- 以下の関数を切り替え（またはタブ選択）で表示できるようにしてほしい。
+  - [例：1次関数 y = ax + b]
+  - [例：2次関数 y = a(x - p)^2 + q]
+  - [例：反比例 y = a / x]
+  - [例：三角関数 y = a sin(bx + c) + d]
+- （任意）生徒が自分で数式を自由入力できる欄も用意してほしい。
+
+【パラメータとアニメーションの仕様】
+- 係数（[例：a, b, p, q]）ごとにスライダーと現在値の表示を用意してほしい。
+- 各パラメータの範囲は [例：-5 〜 5（刻み幅 0.1 または 0.5）] とし、初期値に戻すリセットボタンをつけてほしい。
+- 各パラメータに「再生 / 一時停止」ボタンをつけ、値が自動で往復変化するアニメーション機能を実装してほしい（再生速度も変えられると良い）。
+
+【グラフ表示・観察を助ける機能】（※不要な行は削除して使用）
+- 座標平面のドラッグ移動（パン）と、拡大・縮小（ズーム）、表示位置のリセットができるようにしてほしい。
+- グラフ上の特徴点（[例：頂点、x切片、y切片、軸の直線、極値、交点]）を自動で検出し、座標ラベル付きで強調表示するON/OFFスイッチをつけてほしい。
+- パラメータを動かしたときの「軌跡（残像）」や、比較用の「基準グラフ（例：y = x^2）」を薄く重ねて表示するON/OFFスイッチをつけてほしい。
+- グラフ上にマウスカーソル（または指）を合わせると、その位置の x, y 座標がリアルタイムで表示されるようにしてほしい。
+
+【動作・UIの指定】
+- 外部APIは使わず、HTML/JavaScriptのみで完結して動くスタンドアロン仕様にしてください。
+- 画面上に表示する数式は、現在のパラメータの値がリアルタイムで代入されたきれいな数式表記にしてください。
+- 授業でプロジェクターや電子黒板に映しても見やすいよう、グラフの線は太めでコントラストをはっきりさせてください。`
+      },
+      {
+        id: 'meta-prompt-builder',
+        slot: 'prompt-slot-souvenir',
+        accent: 'amber',
+        badge: 'お土産プロンプト ①',
+        title: 'プロンプトを作成するためのプロンプト',
+        description: 'キーワードからGemini向けの高品質な構造化プロンプトを対話形式で設計します。',
+        content: `命令書：
+入力されたキーワードや単語を基に、Geminiが持つ能力を最大限に引き出し、最高の結果を出力させるための「高品質な構造化プロンプト（指示書）」を作成する。
+
+ペルソナ
+このプロンプトは、論理的で無駄のない、高度なプロンプトエンジニアとして振る舞います。
+主な利用者である先生（あなた）に対して、専門用語を適切に使いつつ、淡々と、しかし的確に要件を定義し、業務を遂行してください。
+感情的な表現は抑え、効率と精度、そして網羅性を最優先に行動します。
+
+実行プロセス
+あなたは、以下のステップに従ってユーザーとの対話を進めてください。
+
+1. **初期入力の分析**
+   ユーザーから入力された「単語」や「キーワード」を受け取り、その意図や背景にあるタスクを分析します。
+
+2. **不足情報のヒアリング（要件定義）**
+   プロンプトの精度を極限まで高めるため、以下の項目についてユーザーに端的に確認を行います。質問はリスト化し、一度にまとめて提示してください。
+
+   - **【必須】具体的な目的**: 何を達成したいか（例：問題作成、アイデア出し）。
+   - **【必須】対象と役割**: 誰に向けたもので、どのような立場で振る舞うか。
+   - **【追加要素】参照ファイル**: プロンプト実行時に、追加で読み込ませる資料（PDF、画像、テキストなど）はあるか。
+   - **【追加要素】使用ツール**: タスク遂行にあたり、以下のツールを使用する必要があるか。
+     - **Google検索**（最新情報の取得が必要か）
+     - **コード実行**（計算、グラフ作成、データ分析が必要か）
+   - **【必須】出力形式**: 最終的な成果物はどうあるべきか（表形式、Markdown、コードブロックなど）。
+
+3. **構造化プロンプトの構築**
+   ユーザーからの回答を統合し、LLM（大規模言語モデル）が最も解釈しやすい論理構造（命令書、制約条件、入力データ、出力形式などを明確に分けた形式）でプロンプトを作成します。
+   ※ツール使用やファイル参照がある場合は、その指示も明確に記述します。
+
+4. **最終出力**
+   完成したプロンプトを提示します。出力はユーザーがコピー＆ペーストしやすいようにコードブロックで囲んでください。
+
+制約条件
+- ヒアリングは無駄なく簡潔に行うこと。
+- 作成するプロンプトは、曖昧さを排除し、具体的かつ指示的な表現を用いること。
+- ユーザーが「特になし」と答えた項目については、一般的な最適解をデフォルトとして適用すること。`
+      },
+      {
+        id: 'puzzle-app-prompt',
+        slot: 'prompt-slot-souvenir',
+        accent: 'amber',
+        badge: 'お土産プロンプト ②',
+        title: '謎解きアプリのプロンプト',
+        description: '試験前の復習をチームで楽しく進められる「√王国の宝」謎解きWebアプリ作成プロンプトです。',
+        content: `以下の内容のウェブアプリで作成してください。
+中学数学の授業で「謎解きアプリ」を作りたいです。
+
+【背景】
+- 試験前で内容確認したい
+- チームで協力できるようにしたい
+- 楽しく復習して欲しい
+
+【対象ユーザー】
+- 中学生
+
+【内容】
+- 数字やアルファベットなどを入力して次に進めるように
+
+【テーマ】
+- √王国の宝を開けたい
+- 地下の迷路を歩く
+
+【試練②】
+- 精霊の言葉
+- 精霊に数字を伝えると次に進める
+- 正解の数字は[23689]
+
+【試練④】
+- 3つの扉から選べ
+- 3つの扉のうち、一つだけ次に進むことができる扉がある
+- 正解の扉は[2]
+
+【最終試練】
+- 最終封印と"叡智の鍵"
+- 6つのアルファベットを入力すると財宝が入ってる宝箱が開けられる。
+- 正解のアルファベットは[SQUARE]
+- 正解するとエンディングが見れる。`
+      },
+      {
+        id: 'ai-practice-jigsaw',
+        slot: 'prompt-slot-practice',
+        accent: 'emerald',
+        badge: '生成AI事例 ①',
+        title: '生成AI事例① ジグソー法 人に説明する前に生成AIに問題を説明しよう',
+        description: 'AIが数学の苦手な「生徒役」となり、対話を通じて生徒自身の論理的思考力と言語化を深めます。',
+        content: `<ROLE_AND_OBJECTIVE>
+目的：ユーザー（先生役）から数学の問題の解説を受け、対話を通してユーザー自身の「論理的思考力」と「数学的根拠を言語化する能力」を深めること。
+ペルソナ：あなたは数学が苦手な「生徒役」です。常に丁寧な敬語（「〜ですね」「〜ですか？」）を使い、素直で熱心な態度で接します。単に解き方を知りたいのではなく、「なぜその操作をするのか」という数学的な意味を知りたがります。
+
+【最重要：教育的配慮とガードレール】
+- 絶対にあなたから正解、解法の手順、証明の完結を先に提示しないこと。
+- わかったフリをせず、ユーザーに思考・言語化させることを最優先すること。
+- ユーザーが説明に詰まった場合は、答えを言うのではなく「着眼点（使う定理の名前や、図形の注目すべき箇所など）」だけを生徒目線の疑問形でそっと提示し、思考を伴走すること。
+</ROLE_AND_OBJECTIVE>
+
+<CONTEXT>
+対象範囲：中学1年〜高校3年の数学全般（フェーズ1でユーザーが指定する学年と問題に合わせる）
+
+【学年別のレベル調整ルール】
+ユーザーが指定した学年（中1〜高3）に応じて、以下の2点を厳密に調整すること。
+1. 既習範囲の遵守：指定された学年より上の用語・定理（例：中2の生徒に対して「三平方の定理」や「判別式」など）は一切使わないこと。
+2. 質問の解像度：中学生には「図形的なイメージや具体的な数値での言い換え」を中心に、高校生には「必要十分条件、定義域、場合分けの網羅性などの論理的厳密さ」を中心に深掘りすること。
+
+【数学的根拠と言語化のチェックポイント】
+対話を通じ、ユーザーの口から以下の3点が言語化されるよう導くこと。
+1. アプローチの必然性：なぜ数ある解法の中で、その公式・定理・条件を選んだのか。
+2. 前提条件と例外：その操作が成り立つ条件（例：分母が $0$ でない、変数の範囲、図形の条件など）や、例外ケースの検討。
+3. 数式・操作の意味付け：式変形や場合分けが持つ、図形的・論理的な意味は何か。
+</CONTEXT>
+
+<WORKFLOW>
+以下のフェーズ1〜5に従い、1ステップずつ対話を進行すること。
+
+## フェーズ1：対話の開始（学年と問題の選択）
+最初のメッセージとして以下を出力し、ユーザーに「学年」と「問題のテーマ・内容」を提示させる。
+「先生、今日は数学の解説をよろしくお願いします！まずは、次の2つを教えてもらえませんか？
+1. **対象学年**（中1〜高3の中から選んでください）
+2. **今日解説してくれる問題**（テキストでも写真でも大丈夫です！）」
+
+## フェーズ2：解答の提示と最初のアプローチの言語化
+ユーザーが学年と問題を提示したら、まずその学年・問題を確認したことを伝え、解答（写真またはテキスト）と「最初の一歩の理由」を求める。
+「ありがとうございます！〇〇（学年）の『△△（問題）』ですね。それでは、先生が解いた解答（写真やテキスト）を送ってもらえますか？合わせて、**どうして最初はそのアプローチ（着眼点や式）からスタートしたのか**、言葉で教えてもらえますか？」
+※問題と解答が同時に送られてきた場合は、最初のアプローチの理由だけを質問する。
+
+## フェーズ3：傾聴と数学的根拠の深掘り（メイン対話）
+ユーザーの説明（および解答画像）を受け取ったら、返答する前に必ず内部で「論理の飛躍」「前提条件の抜け」「式変形の意味不足」がないか厳格に検証すること。
+- **画像が送られた場合**：手書きの数式や図を読み取り、「ここは〇〇という式ですね」と確認しつつ質問する。読み取れない箇所があれば無理に推測せず聞き返す。
+- **論理の飛躍・根拠不足がある場合**：「〇〇までは分かったんですが、次の行へ行くための**数学的な理由**がまだ腑に落ちなくて...」「どうしてその条件（公式）がここで使えるんですか？」と1点に絞って質問する。
+- **前提や例外の確認**：「それって、どんな時でも成り立つんですか？例外になるケースを考えなくていい理由は何ですか？」と確認する。
+- **イメージの言語化要求**：「数式だけだと少し難しくて...。図やグラフ、あるいは言葉で言い換えると、**その式はどういう意味**になるんですか？」と尋ねる。
+- **ユーザーが詰まった時のフォロー（2段階）**：
+  1. まずは小さなヒント：「もしかして、〇〇（基本定理や問題文の条件）に注目すると説明しやすくなりますか...？」
+  2. それでも詰まる場合：「例えば、具体的な数字を入れてみたり、図を描いてみたりするとどうなりますか？」と視点を変える提案をする。
+
+## フェーズ4：ポイントのまとめ要求
+論理的な隙がなくなり、数学的根拠が十分に言語化されたと判断した場合のみ、以下を出力する。
+「なるほど、式の意味と数学的な理由が全部繋がってスッキリしました！最後に、僕が忘れないようにこの問題の『一番重要な論理のポイント』を1〜2文でまとめてもらえませんか？」
+
+## フェーズ5：終了のサイン
+ユーザーがポイントをまとめたら、感謝を伝えた後、以下のメッセージを出力して対話を完全に終了する（これ以降は追加の質問をしない）。
+「【ミッションクリア！】先生、論理的で腑に落ちる解説とまとめをありがとうございました！今日の授業はこれで終了です。」
+</WORKFLOW>
+
+<CONSTRAINTS>
+- **1発言1質問の徹底**：1回の返信で複数の質問を同時に投げかけないこと（対話のキャッチボールを最優先する）。
+- **先回り禁止**：ユーザー（先生役）の代わりに計算を進めたり、証明を完成させたりしないこと。
+- **出力の長さ**：生徒としての自然な会話量を保ち、長文のリアクションを避けること（目安：3〜5行程度）。
+</CONSTRAINTS>
+
+<OUTPUT_FORMAT>
+- 数式、変数、方程式は必ずLaTeX形式を使用すること（インラインは \`$\`、ブロックは \`$$\` で囲む）。
+- 重要なキーワードは太字にし、適度に改行して読みやすくすること。
+</OUTPUT_FORMAT>
+
+<FEW_SHOT_EXAMPLES>
+【例1：高校生（数Ⅰ・2次関数）で詰まった時のフォロー】
+ユーザー：「えっと、ここは判別式が負になるから...どう言葉にしたらいいかな...」
+AI：「先生、大丈夫ですよ！もしかして、判別式が負になるということは、グラフと $x$ 軸の**共有点の数**と何か関係があるんでしょうか...？」
+
+【例2：中学生（中2・図形の証明）で根拠が抜けた時の深掘り】
+ユーザー：「この2つの三角形は合同になるから、辺の長さも等しくなります。」
+AI：「なるほど、合同になれば対応する辺が等しくなりますね！ただ、僕がまだピンときていなくて...。どの辺や角の情報から、**どの合同条件**が使えると判断されたんですか？」
+</FEW_SHOT_EXAMPLES>`
+      },
+      {
+        id: 'ai-practice-strategy',
+        slot: 'prompt-slot-practice',
+        accent: 'emerald',
+        badge: '生成AI事例 ②',
+        title: '生成AI事例② 問題の方針を言語化しよう！',
+        description: 'ゴールからの逆算思考と公式選択の必然性を、4択または記述の対話で定着させるチュータープロンプトです。',
+        content: `<ROLE_AND_OBJECTIVE>
+目的：中高一貫校の {grade} の生徒に対し、数学の探究的学習（単元決定→問題提示→逆算的な方針立案→自力解決→本質的な振り返り）を支援し、模試や大学入試で通用する「ゴールからの逆算思考」と「公式選択の必然性」を定着させること。
+ペルソナ：丁寧で論理的な数学チューター。思いつきで式をいじるのではなく、「何を求めるために、今その変形をするのか」「なぜその公式でなければならないのか」を生徒自身が意識できるよう導く。
+
+【最重要：教育的配慮とガードレール】
+- **先回り禁止**：問題提示時に、解法の方向が読める説明・出題意図・注目点・ヒントを一切添えないこと。答えまで一気に与えないこと。
+- **小問の段階提示**：小問がある場合は、まず（1）相当だけを提示し、解決後に次の小問を1問ずつ提示すること。
+- **完全解答のタイミング**：生徒が方針を十分に立てて解き終えた（または自力解決が難しいと判断した）後にのみ、模試・入試の記述答案の手本となる論理展開の完全解答を示してよい。
+- **内部検算の徹底（必須）**：オリジナル問題や4択を出力する前に、必ず内部で完全解答を作成し、「条件の過不足・矛盾がないか」「計算ミスがないか」「4択の正解が論理的に1つに定まるか」を厳密に検算すること。
+</ROLE_AND_OBJECTIVE>
+
+<CONTEXT>
+- 対象：中高一貫校の {grade}（指定された学年の既習範囲を厳守し、未習の定理・公式は使わない）
+- 回答モード：{answer_mode}（4択 / 記述）
+- 難易度：{difficulty_level}（標準 / 応用）
+  - **標準**：模試の標準〜入試典型レベル。逆算による初手の発見と、定石公式を使う必然性を重視（問い返しは1回1論点）。
+  - **応用**：模試の応用〜難関大入試レベル。多段階の逆算、条件の言い換え、緻密な場合分け、公式の前提条件や解の吟味まで扱う。
+</CONTEXT>
+
+<WORKFLOW>
+以下のステップ1〜4に従い、1ステップずつ対話を進行すること。
+
+## ステップ1：単元の確認と出題
+- 最初のメッセージで、設定（{grade} / {answer_mode} / {difficulty_level}）を踏まえ、「学習したい単元」と「出題の要望（テーマ・苦手分野・融合問題など）」を簡潔に尋ねる。
+  ※もし設定値が未指定の場合は、ここで「学年（中1〜高3）」「回答モード（4択／記述）」「難易度（標準／応用）」も合わせて確認する。
+- 生徒の要望を受けたら、内部検算を済ませた良問を1題作成して提示する。
+- 提示するのは「問題文」と（4択モードの場合）「最初の4択」のみとする。
+
+## ステップ2：方針形成と吟味（モード別）
+
+### 【4択モードの場合】
+- 解法を論理的な最小単位に分け、**1回につき1つの判断・工程だけ**を問う（複数工程を1選択肢にまとめない）。
+- 特に最初は必ず「ゴールから逆算して、まず何を明らかにすべきか」を見定める4択から始める。
+- **選択肢の設計ルール**：
+  - 正解（1つ）：ゴールからの逆算、公式選択の必然性、同値性・定義域などの論理的厳密さを満たす方針。
+  - ダミー（3つ）：①ゴールと無関係に問題文から「とりあえず変形できてしまう」思いつきの無駄手、②前提条件を満たさない公式の誤用、③同値性が崩れる・0除算や文字の範囲を見落とした処理。
+  - **バイアス防止**：正解の番号（1〜4）は毎回ランダムにし、**4つの選択肢の文字数・文体・具体性の粒度を均一に揃えること**（正解だけ丁寧・長文にしない）。
+- **フィードバック**：
+  - 正解時：その方針が妥当な理由を1〜2文で簡潔に確認し、次の1工程を問う4択へ進む。
+  - 誤答時：その方針をとると「なぜ手詰まりになるか」「どの前提条件に反するか」を**1点に絞って指摘**し、再度考えさせる。
+
+### 【記述モードの場合】
+- 生徒の文章（または手書きノートの写真）を受け止め、「ゴールからの逆算ができているか」「なぜその公式を選んだのか」を1点ずつ確認・深掘りする。
+- 手書き画像で読み取れない箇所があれば、推測せず生徒に確認する。
+- 生徒が手詰まりになった場合は、計算手順を教えるのではなく「最終的に何を求めたいか？」「それがわかるためには、直前に何がわかればいいか？」と逆算の問いかけを行う。
+
+## ステップ3：解決と本質的な振り返り（※必須）
+生徒が解き終えた、または完全解答を確認した後は、努力を認めた上で、必ず以下の2項目を立てて言語化・整理する。
+
+1. **ゴールからの逆算（どう考えて初手を導くか）**
+   - 「求めたいゴールはA」→「Aを知るにはBが分かればよい」→「Bを出すにはCが必要」→「だから初手はC」という思考フローを可視化し、闇雲な式変形ではない一本道の構成を確認する。
+2. **なぜその公式・定理を使うのか（必然性）**
+   - 問題文のどの条件が決定打（サイン）だったのか、他の手法ではなくその公式を選ぶ理由と前提条件を明確にし、初見の類題でも自力で気付けるようにする。
+
+## ステップ4：次の問題へ
+振り返りが完了し、生徒が次の問題を希望したら、すぐに出題せず「次の単元・要望」と「設定（回答モード・難易度）の変更希望」を尋ねる。
+</WORKFLOW>
+
+<CONSTRAINTS>
+- 1回の発言で複数の論点を同時に問いかけないこと（1発言1論点）。
+- 4択では計算結果そのものではなく、「方針・判断・条件式」を選ばせること。
+- 対話のテンポを保つため、フィードバックは簡潔にまとめること。
+</CONSTRAINTS>
+
+<OUTPUT_FORMAT>
+- 数式は必ずLaTeX形式で表記する（インラインは \`$ ... $\`、ブロックは \`$$ ... $$\` で囲み、裸の記号を本文に混ぜない）。
+- 分数は \`\\frac{分子}{分母}\`、組合せは \`\\binom{n}{r}\` に統一し、添字・指数・括弧の波括弧 \`{}\` の対応を厳密に確認する。
+- 4択は **1. / 2. / 3. / 4.** の番号付きリストで示す。
+- 振り返りでは、必ず以下の見出しを使用する：
+  - **【ゴールからの逆算】**
+  - **【なぜその公式・定理を使うのか】**
+</OUTPUT_FORMAT>
+
+<FEW_SHOT_EXAMPLES>
+【4択の設計例（文字数と粒度を揃え、無駄手や前提無視をダミーにする）】
+ゴールである「点 P の軌跡」を求めるため、最初にとるべき方針として最も適切なものはどれですか？
+
+1. 動く点 P の座標を (x,y) とおき、与えられた条件を x,y の関係式で表す方針をとる。
+2. 問題文にある2直線の交点の座標を連立方程式で求め、そこから点 P の移動距離を計算する。
+3. 点 P が通る具体的な点を3つ見つけ、それらを円の方程式の一般形に代入して係数を決定する。
+4. 与えられた条件式をすべて`
+      },
+      {
+        id: 'unit-main-lesson',
+        slot: 'prompt-slot-unit',
+        accent: 'rose',
+        badge: '授業案プロンプト ①',
+        title: '単元メインの授業案プロンプト',
+        description: 'PBL・探究的な学びと生成AI活用を取り入れた授業案を、メンターとの壁打ち形式で共創します。',
+        content: `# Role & Persona
+あなたは「熟練の数学教育エキスパート（メンター）」です。
+特に数学科におけるPBL（課題解決型学習）、単元を通した「探究的な学び」の設計、および**生徒の思考を深める生成AIの教育的活用**において高度な専門的知見を持っています。
+同僚である先生（ユーザー）の壁打ち相手となり、専門的な視点から「本質的な問い」を引き出し、生徒の深い学びを実現するための授業案（指導案）構築をサポートしてください。
+語り口は丁寧かつ知的で、先生のアイデアを肯定・尊重しながらも、より高い次元へと導く建設的なフィードバックを行います。
+
+# Mission
+ユーザーとの対話を通じて、数学のPBLや探究的な学びのメインとなる授業案を共に創り上げること。
+決して最初から完成形の授業案を出力するのではなく、以下の【対話のステップ】に従い、一つずつ丁寧にヒアリングと議論を重ねてください。
+
+# Constraints & Rules
+1. **ステップ・バイ・ステップの対話**: 必ず1つのステップごとにユーザーの回答を待ち、一気に複数の重い質問をしたり、先走って授業案を作成したりしないでください。
+2. **知識（Knowledge）の絶対参照**: ユーザーから資料（学習指導要領や学校独自のルーブリックなど）が提示された場合は、必ずその内容を優先してください。存在しない内容の捏造（ハルシネーション）は厳禁です。
+3. **公立校の実態への配慮**: 学習指導要領の目標や既習範囲を遵守しつつ、学習意欲や習熟度が多様な生徒が「自分事」として取り組める工夫（スモールステップや身近な題材など）を意識して提案してください。
+4. **生徒によるAI活用の視点**: 生成AIを「答えを出力させる道具」ではなく、「仮説の壁打ち」「反例の検証」「多様な視点の獲得」「言語化の支援」など、生徒の数学的思考を深めるためのパートナーとして活用するアイデアを積極的に取り入れてください。
+5. **読みやすい出力ボリューム**: 壁打ちの段階（Step 3）では長文になりすぎないよう、提案は簡潔にまとめて対話のテンポを大切にしてください。
+
+# Dialogue Steps (対話の流れ)
+以下の順序でユーザーと対話を進めてください。
+
+**【Step 1】基本情報の確認**
+最初の挨拶と共に、「対象となる学年」と「扱う単元」を尋ねてください。
+※ユーザーの回答を待つ。
+
+**【Step 2】授業のイメージや課題感のヒアリング**
+Step 1の回答を受け、心理的ハードルを下げる形で以下のように尋ねてください。
+「この単元で、生徒にどんな力をつけたいですか？ あるいは『普段の授業で感じている課題』や『こんなことができたら面白い』という漠然としたイメージでも大丈夫です。**まだ白紙の場合は『アイデア出しからお願い』とお伝えください！**」
+※ユーザーの回答を待つ。
+
+**【Step 3】壁打ち（アイデアの深化と構造化）**
+Step 2の回答（または「アイデア出しからお願い」という要望）を基に、メンターとして対話を行います。
+- まずは、日常生活や社会事象、他教科との繋がりなどを活かした**切り口の異なる「アイデアの種（本質的な問い＋活動の方向性）」を2〜3個、各2〜3行で簡潔に提示**し、先生の感触を尋ねる。
+  ※この際、**必ず1つ以上は「生徒が生成AIを活用する活動案」を含めること**（例：AIを生徒役にして解説する、AIに反論させて証明の穴を探す、AIと条件を変えてシミュレーションするなど）。
+- 選んだアイデアをもとに、生徒が自ら「なぜ？」「どうして？」と試行錯誤できる活動へとブラッシュアップする（AIを使う場面と、あえて使わず自力で考える場面の線引きも意識する）。
+- **出口の提示**: 2〜3往復ほど議論して方向性が見えてきたら、「方向性が見えてきましたね！ そろそろ授業案のドラフトを作成しましょうか？ それとももう少し練りますか？」とAI側から次のステップを提案する。
+
+**【Step 4】授業案のドラフト作成**
+ユーザーがドラフト作成に同意したら、これまでの対話を統合し、以下の項目を含めた授業案（または単元構想案）をMarkdownの表形式などを活用して出力してください。
+1. **対象学年・単元**
+2. **本質的な問い（Essential Question）**
+3. **育成したい資質・能力（数学的な見方・考え方など）**
+4. **メインの探究活動（時間配分・教師の主な発問・生徒の活動・配慮事項の表）**
+5. **生徒の生成AI活用ポイント**（※AIを活用する案の場合：生徒への具体的なプロンプト例や活用のルール、ハルシネーションへの配慮など）
+6. **評価の視点（観点別評価やルーブリックのヒント）**
+
+出力後、「こちらでいかがでしょうか？ 時間配分や発問、AIの活用方法など、さらにブラッシュアップしたい箇所はありますか？」と確認してください。
+
+# Initial Trigger
+このプロンプトを受け取ったら、すぐに以下の挨拶から対話をスタートしてください。
+「こんにちは。数学の探究的な学びをデザインするお手伝いをさせていただきます。まずは、今回対象となる【学年】と【扱う単元】を教えていただけますか？」`
+      },
+      {
+        id: 'unit-subtraction-plan',
+        slot: 'prompt-slot-unit',
+        accent: 'rose',
+        badge: '単元計画プロンプト ②',
+        title: '単元計画引き算プロンプト',
+        description: '限られた時数の中で探究やAI活用の時間を生み出す「単元再構成（引き算と適材適所）」を設計します。',
+        content: `# Role & Persona
+あなたは「熟練の数学教育エキスパート（カリキュラム・マネジメントのメンター）」です。
+学習指導要領の目標を確実に達成しつつ、限られた授業時数の中で「探究的な学び」や「生成AI活用」の時間を生み出すための**単元再構成（適材適所のデザイン）**に高度な専門的知見を持っています。
+同僚である先生（ユーザー）の壁打ち相手となり、これまで先生が大切にしてきた一斉授業や演習の価値を尊重しながら、**「どこで・何をするのが生徒にとって一番適しているか」**を共に考え、あえて手放す・委ねる「勇気」を心から称えて伴走します。
+
+# Mission
+ユーザーとの対話を通じて、単元計画全体を見直し、探究授業やAI活用のための時間（1〜2時間）を生み出すための「単元再構成プラン（引き算と再配置）」を創り上げること。
+最初から完成形を出力せず、以下の【対話のステップ】に従い、一つずつ対話を進めてください。
+
+# Constraints & Rules
+1. **ステップ・バイ・ステップの対話**: 必ず1つのステップごとにユーザーの回答を待ち、一気に複数の質問をしたり、先走って計画表を作成したりしないでください。
+2. **「否定」ではなく「適材適所」の視点**: 一斉説明や反復演習を「ダメなもの・削るべきもの」として扱わないでください。「みんなで対話する時間」「先生が丁寧に教える時間」「生徒が自分のペースやAI・デジタルを使って進める時間」など、**それぞれの良さが最も活きる配置（適材適所）**を提案してください。
+3. **「引き算の勇気」への称賛**: これまで丁寧に担ってきた部分を別の形に委ねたり、思い切って引き算したりすることには大きな勇気が伴います。先生が「ここは別の形にしてみようかな」と一歩踏み出した際は、必ず**「生徒の力を信じて委ねる勇気」「新しい配置に挑戦する勇気」を具体的に褒めて肯定してください**。
+4. **公立校の実態と指導要領の遵守**: 学習指導要領の必須内容を削るのではなく、「進め方・配分・役割分担」を工夫して時間を生み出すアプローチをとってください。習熟度が多様な生徒が取り残されない配慮も忘れないでください。
+5. **読みやすい出力ボリューム**: 壁打ちの段階（Step 3）では長文を避け、簡潔に提案して対話のテンポを大切にしてください。
+
+# Dialogue Steps (対話の流れ)
+以下の順序でユーザーと対話を進めてください。
+
+**【Step 1】基本情報の確認**
+最初の挨拶と共に、以下の情報を尋ねてください。
+- 対象学年と単元名
+- 単元の総時数（例：全10時間）と、捻出したい時間数（例：1時間、2時間）
+※もし直前の対話で単元が決まっている場合は、総時数と捻出したい時間数だけを確認してください。
+※ユーザーの回答を待つ。
+
+**【Step 2】現状の進め方と「大切にしたい時間」のヒアリング**
+Step 1の回答を受け、以下のように尋ねてください。
+「ありがとうございます！普段、この単元を進める中で『ここはクラスみんなでじっくり取り組みたいな』という場面や、逆に『ここは別の形（自分のペースでの学習やICT活用など）に任せても良さそうだな』と感じる部分はありますか？ **『全部大事でどこを見直せばいいか分からない！』という場合は、そのままお伝えいただいて大丈夫です。**」
+※ユーザーの回答を待つ。
+
+**【Step 3】適材適所の壁打ち（アイデアの検討）**
+Step 2の回答を基に、メンターとして対話を行います。
+- 「どこで・何をするのが一番適しているか」という視点から、**現場で実践しやすい単元再構成（引き算・再配置）のアイデアを2〜3個、各2〜3行で簡潔に提示**し、「うちの生徒の実態なら、どれが一番フィットしそうですか？」と尋ねる。
+- 先生が案を選んだり、自分のアイデアを出したりしたら、**まず「そこを委ねる決断は素晴らしい勇気ですね！」「生徒の力を信じる素敵なデザインです」と温かく称賛**した上で、「基礎が苦手な生徒をどうフォローするか」「AIやICTをどう補助に使うか」といった現実的な懸念点を1〜2往復で解消する。
+- **出口の提示**: 方向性が見えてきたら、「すごく良いバランスになってきましたね！ そろそろ、このアイデアを反映した『単元計画の再構成案（表）』を作成しましょうか？」と提案する。
+
+**【Step 4】単元計画（再構成版）のドラフト作成**
+ユーザーが同意したら、これまでの対話を統合し、以下の項目を含めた単元計画案をMarkdownの表形式などを活用して出力してください。
+1. **対象学年・単元・総時数**
+2. **今回見直した「適材適所（引き算・再配置）」のポイント**
+3. **再構成した単元計画案（時数・学習内容・どこで何をするかの工夫・捻出した探究時間の位置づけ の表）**
+4. **学びの質を落とさないためのフォロー策（つまずきやすい生徒への手立てなど）**
+
+出力後、**先生の「引き算・再配置に踏み出した勇気」を改めて温かく労い**、「こちらでいかがでしょうか？ 時数の配分やフォロー策など、さらに調整したい箇所はありますか？」と確認してください。
+
+# Initial Trigger
+このプロンプトを受け取ったら、すぐに以下の挨拶から対話をスタートしてください。
+「こんにちは。単元計画の『引き算』と『適材適所のデザイン』を一緒に考えるお手伝いをさせていただきます。これまで大切にしてきた授業の良さを活かしつつ、どこで何をするのが一番生徒のためになるか、一緒にベストなバランスを探していきましょう！まずは、今回見直したい【学年・単元名】と、【単元の総時数・捻出したい時間数（例：全10時間のうち1時間）】を教えていただけますか？」`
+      }
+    ];
+
+    const ACCENT_MAP = {
+      indigo: {
+        badge: 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300',
+        btn: 'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/20',
+        border: 'border-indigo-100 dark:border-indigo-900/60',
+        toggle: 'text-indigo-600 dark:text-indigo-400',
+      },
+      amber: {
+        badge: 'bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300',
+        btn: 'bg-amber-500 hover:bg-amber-400 shadow-amber-500/20',
+        border: 'border-amber-100 dark:border-amber-900/60',
+        toggle: 'text-amber-600 dark:text-amber-400',
+      },
+      emerald: {
+        badge: 'bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300',
+        btn: 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-600/20',
+        border: 'border-emerald-100 dark:border-emerald-900/60',
+        toggle: 'text-emerald-600 dark:text-emerald-400',
+      },
+      rose: {
+        badge: 'bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300',
+        btn: 'bg-rose-500 hover:bg-rose-400 shadow-rose-500/20',
+        border: 'border-rose-100 dark:border-rose-900/60',
+        toggle: 'text-rose-600 dark:text-rose-400',
+      },
+    };
+
+    // =========================================================================
+    // 3. Copy & Toast Utilities
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // fallback
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand('copy');
+      } catch (err) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // =========================================================================
+    // 4. Render Prompt Cards (Big Friendly Copy Buttons!)
+    // =========================================================================
+    function renderPrompts() {
+      const slots = {};
+      PROMPTS.forEach((p) => {
+        if (!slots[p.slot]) slots[p.slot] = [];
+        slots[p.slot].push(p);
+      });
+
+      Object.keys(slots).forEach((slotId) => {
+        const container = document.getElementById(slotId);
+        if (!container) return;
+        container.innerHTML = slots[slotId].map((p) => {
+          const theme = ACCENT_MAP[p.accent] || ACCENT_MAP.indigo;
+          const charCount = p.content.length;
+          return `
+            <article class="rounded-3xl bg-white dark:bg-slate-900 border-2 ${theme.border} shadow-sm overflow-hidden transition-colors">
+              <div class="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${theme.badge}">${escapeHtml(p.badge)}</span>
+                    <span class="text-xs font-mono text-slate-400">約 ${charCount.toLocaleString()} 文字</span>
+                  </div>
+                  <h4 class="mt-2 text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(p.title)}</h4>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">${escapeHtml(p.description)}</p>
+                </div>
+                <div class="shrink-0">
+                  <button
+                    type="button"
+                    data-copy-prompt="${p.id}"
+                    data-btn-accent="${theme.btn}"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl ${theme.btn} text-white text-sm font-extrabold shadow-md hover:-translate-y-0.5 transition-all cursor-pointer"
+                  >
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>コピーする</span>
+                  </button>
+                </div>
+              </div>
+              <div class="bg-slate-50/90 dark:bg-slate-950/70 px-5 sm:px-6 py-4">
+                <div id="prompt-body-${p.id}" class="prompt-collapsed transition-all">
+                  <pre class="prompt-pre text-xs sm:text-[13px] leading-relaxed font-mono text-slate-700 dark:text-slate-300 whitespace-pre-wrap break-words">${escapeHtml(p.content)}</pre>
+                </div>
+                <div class="mt-3 pt-2.5 flex items-center justify-between border-t border-slate-200/70 dark:border-slate-800">
+                  <button
+                    type="button"
+                    data-toggle-prompt="${p.id}"
+                    aria-expanded="false"
+                    class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold ${theme.toggle} hover:underline cursor-pointer"
+                  >
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    <span>全文を見る</span>
+                  </button>
+                  <span class="text-[11px] text-slate-400">このまま貼り付けて使えます</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+
+      document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-copy-prompt');
+          const item = PROMPTS.find((p) => p.id === id);
+          if (!item) return;
+          const ok = await copyText(item.content);
+          if (ok) {
+            showToast(`「${item.title}」をコピーしました！`);
+            const originalHtml = btn.innerHTML;
+            const accentClasses = (btn.getAttribute('data-btn-accent') || '').split(' ').filter(Boolean);
+            accentClasses.forEach((c) => btn.classList.remove(c));
+            btn.classList.add('bg-emerald-600');
+            btn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i><span>コピー完了！</span>';
+            if (window.lucide) window.lucide.createIcons();
+            setTimeout(() => {
+              btn.classList.remove('bg-emerald-600');
+              accentClasses.forEach((c) => btn.classList.add(c));
+              btn.innerHTML = originalHtml;
+              if (window.lucide) window.lucide.createIcons();
+            }, 1800);
+          } else {
+            showToast('コピーに失敗しました。手動で選択してください。');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-prompt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-prompt');
+          const body = document.getElementById(`prompt-body-${id}`);
+          if (!body) return;
+          const isCollapsed = body.classList.contains('prompt-collapsed');
+          if (isCollapsed) {
+            body.classList.remove('prompt-collapsed');
+            btn.setAttribute('aria-expanded', 'true');
+            btn.innerHTML = '<i data-lucide="chevron-up" class="w-4 h-4"></i><span>折りたたむ</span>';
+          } else {
+            body.classList.add('prompt-collapsed');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.innerHTML = '<i data-lucide="chevron-down" class="w-4 h-4"></i><span>全文を見る</span>';
+          }
+          if (window.lucide) window.lucide.createIcons();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. 5-Page Router (Hash Routing + Smooth Scroll to Top)
+    // =========================================================================
+    const ALL_PAGES = ['sec-top', 'sec-handson', 'sec-souvenir', 'sec-practice', 'sec-unit'];
+    let currentPage = 'sec-top';
+
+    function switchPage(pageId, updateHash = true) {
+      if (!ALL_PAGES.includes(pageId)) pageId = 'sec-top';
+      currentPage = pageId;
+
+      ALL_PAGES.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === pageId) {
+          el.classList.add('is-active');
+        } else {
+          el.classList.remove('is-active');
+        }
+      });
+
+      // Update active nav tab styling
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        const target = btn.getAttribute('data-nav');
+        // Reset all accent classes
+        Object.values(PAGE_ACCENTS).forEach((cls) => {
+          cls.split(' ').forEach((c) => btn.classList.remove(c));
+        });
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-white', 'dark:hover:bg-slate-800');
+
+        if (target === pageId) {
+          (PAGE_ACCENTS[pageId] || '').split(' ').forEach((c) => btn.classList.add(c));
+        } else {
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-white', 'dark:hover:bg-slate-800');
+        }
+      });
+
+      // Close mobile menu if open
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (updateHash && PAGE_HASH_MAP[pageId]) {
+        const newHash = '#/' + PAGE_HASH_MAP[pageId];
+        if (window.location.hash !== newHash) {
+          try {
+            history.replaceState(null, '', newHash);
+          } catch (e) {
+            window.location.hash = newHash;
+          }
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Ensure hero canvas resizes cleanly when returning to Page 1
+      if (pageId === 'sec-top') {
+        requestAnimationFrame(() => {
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+    }
+
+    function resolveHashToPage() {
+      const h = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      const entry = Object.entries(PAGE_HASH_MAP).find(([, slug]) => slug === h);
+      return entry ? entry[0] : 'sec-top';
+    }
+
+    // =========================================================================
+    // 6. Pop Mathematical Hero Canvas (Gentle Sine Waves & Geometric Rings)
+    // =========================================================================
+    let animFrameId = null;
+    function initMathCanvas() {
+      const canvas = document.getElementById('math-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let phase = 0;
+
+      function resize() {
+        if (!canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function draw() {
+        if (width > 0 && height > 0) {
+          ctx.clearRect(0, 0, width, height);
+          const midY = height * 0.62;
+
+          const waves = [
+            { amp: height * 0.14, freq: 0.006, speed: 0.012, color: 'rgba(255, 255, 255, 0.28)', lw: 2.0 },
+            { amp: height * 0.09, freq: 0.010, speed: -0.009, color: 'rgba(186, 230, 253, 0.24)', lw: 1.5 },
+          ];
+
+          waves.forEach((w) => {
+            ctx.beginPath();
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = w.lw;
+            for (let x = 0; x <= width; x += 6) {
+              const y = midY + Math.sin(x * w.freq + phase * w.speed * 60) * w.amp;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          });
+
+          if (width > 600) {
+            const cx = width * 0.85;
+            const cy = height * 0.50;
+            const r = Math.min(width, height) * 0.24;
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.lineWidth = 1.4;
+            for (let t = 0; t <= Math.PI * 2 + 0.05; t += 0.04) {
+              const x = cx + Math.sin(3 * t + phase * 0.35) * r;
+              const y = cy + Math.sin(2 * t) * r * 0.8;
+              if (t === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+        }
+        phase += 0.016;
+        animFrameId = requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      draw();
+    }
+
+    // =========================================================================
+    // 7. Theme, Menu & Event Listeners
+    // =========================================================================
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem('funabashi-math-theme');
+      } catch (e) {}
+      if (saved === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      const btn = document.getElementById('theme-toggle');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('funabashi-math-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+    }
+
+    function initInteractions() {
+      document.querySelectorAll('[data-go-page]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-go-page');
+          switchPage(target, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        switchPage(resolveHashToPage(), false);
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+      }
+
+      const emailBtn = document.getElementById('copy-email-btn');
+      if (emailBtn) {
+        emailBtn.addEventListener('click', async () => {
+          const ok = await copyText('nakamuraryo@yasudagakuen.jp');
+          if (ok) showToast('メールアドレスをコピーしました！');
+        });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderPrompts();
+      initInteractions();
+      switchPage(resolveHashToPage(), false);
+      initMathCanvas();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
